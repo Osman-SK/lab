@@ -1,0 +1,19 @@
+#shebang
+
+# apt installs
+sudo apt update
+apt list --upgradable
+sudo apt upgrade
+
+# .DS_Store
+find /data -name '.DS_Store' -type f # check
+find /data -name '.DS_Store' -type f -delete #delete
+
+# Apple-Doubles
+find /data -name '._*' -type f -size 4096c # check
+find /data -name '._*' -type f -size 4096c -delete # delete apple files, only the exact 4096-byte ones, starting? with "._"
+
+# Copy/Archive
+rsync --dry-run -aAXHvPh --delete /data/01_Files/ /data-pro/01_Files/ # for real sync: exclude --dry-run
+rsync -aAXHvPh --delete /data/01_Files/ /data-pro/01_Files/ # for real sync: exclude --dry-run
+
