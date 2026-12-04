@@ -1,19 +1,30 @@
-#shebang
-
-# apt installs
-sudo apt update
-apt list --upgradable
-sudo apt upgrade
-
-# .DS_Store
-find /data -name '.DS_Store' -type f # check
-find /data -name '.DS_Store' -type f -delete #delete
-
-# Apple-Doubles
-find /data -name '._*' -type f -size 4096c # check
-find /data -name '._*' -type f -size 4096c -delete # delete apple files, only the exact 4096-byte ones, starting? with "._"
-
-# Copy/Archive
-rsync --dry-run -aAXHvPh --delete /data/01_Files/ /data-pro/01_Files/ # for real sync: exclude --dry-run
-rsync -aAXHvPh --delete /data/01_Files/ /data-pro/01_Files/ # for real sync: exclude --dry-run
-
+{
+	"data": "ENC[AES256_GCM,data:IOJi+f4HqoDabAk2fzur3ky2EGJwcK/WRhYMJ15ewkBn3kbE4shltDkPf/yqV7A+OL1r9EIFD/Yxs1qCaU4eIXAkH2UKQcIjCnJjNPVoNP5W3pD98sRF6RJHgn58aFnVALvdQE/gY6x7UTYWIh5tePCgK20kuakQCKQWfxdv57hQlByUglxj9DkwfDSD2ZXsJKSvjvKMaUy4m0mJW6W5/MTGRN/WyjcS1biW+ar/JzuxzYAvMqjn6AJ46EDseatvaTv3JpC2V6TXpLo7ovZsBJA0s6+WhoAPhpu2Q18HLvc836gflBCM2uxJoAj5z0ghZLmylbYxWuuTWemwyCPHMI0gclgmSrLpigb6PNAEBCzl03MKIsh2GJ0n0jo54qfKZRocek9YKhU6FNAf0NnQn1YnBZeHXBBZp1wjlmCHt1oaS9jKIibzB4OmHJB9bxEgHTf/njZOj1zoerciZWwularWk5qygnXyVWiyXJ2B4WbA37MV4naFY7+T64g6YcwUN6X6GY9UeRFweQ6S8kAUdHsgMsRVd3lpN5LKVxlB49Igw7h6m8H4TWvZAFAYXoZlg+5NlQzS4W92rZ8sBMcR/SiDccc9GSdHV2gZibzWf9OrsGhiaopHDA0ihBe70eBuXSyR77ICJUwiMPn0tQRbZ+7GZF83W8iTRtrSQ/KBR6UU2PDjXG52ryYVxsVp/Bm2/i0lFmHOcFZ98a5nXBKPGw93Yke0l1+rJhOWX3x7jxYNFb/8NrtAdIjD3dxBv5ZULWiiKWJTwGYnDMCM9Q5ZyyHVGDNwWWYl,iv:YqB4wmehulBuRi15x87rMxc2NW0kI4+NhY6bVMbcYlE=,tag:mx0XV0/r/QX4Yh0fMtC7hg==,type:str]",
+	"sops": {
+		"age": [
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTTTVrOFBuM2RvOGo2QW5I\nVUlhcWV4cktZNSthRkxaMXNILzdKTHRUSml3ClFwOGFIMTJZbjBsemF1Z2Vudlo2\nM1Z3ZFl1Sm5rbHgrZlBxRVh5WlRMc0EKLS0tIFh6VHdIMEo2N2xWc0swRVVOY044\nVnpOaTd0SXB2c1c5ZU9CcUFXNmNLNWMKpAl0KbILNbLNuS8w5TRpWxepHQ5Zs9pT\nNWffa/fv7x5HCmmOdZxINnjzShQule4vDoooFDZCKPFWkj+9BCfKDQ==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1m47tw0h4rvjlrqrr8mca4qkftfqf0pwen203a622z69kfjk6wvgqc9emky"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5U1VTb0I0NFJvOW5venFi\nWE1mR0syeTdjaFFBWWR5aEZnNDgzU1g2bVFBCmtQeVV3Q2JXZDRKcmRuMTByekVm\nbzlsdlE0RHU5aDZXaXJYRzFLM2hzT0EKLS0tICtkWU84cHJHL294Y0ZTc3NZTkg4\nK0Q1Ym10NVJSeXVBTTcxdmRoODJBL00KX28pA4Lum+oaUz0tcwx0NogaAmlR4o12\nOKHcXV4f+8LSaGiSyW604N7iwmR8l8Ay7FVJxQSRHze1UnXlyaXryA==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1544c94gxc5u65nsf8adf52vdglxf4ug9kwnwa4fuuhvlpy7ljyksfdctcm"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsMm5SUHZLbzdYQWpGV2VJ\nRmg1OU9mc3hVVUZ0V080QVI5bkZISU9uT3g4Ck00TVhBRDdrZ0FEL25FMldZRkts\nNS8rQ0xCTDB0Rm02RDhrQ3ptL2wrTkkKLS0tIC8rUTZXTGxBdmZac1JCOEQ1OWEr\nV0JkWklMNWNHNnc3NWIwNllUSzYxcXMKfXICOONWTcd6eWPtBgtZJUGwmpaTeVss\nS2irtNS5djNdP8DVnL2sXgpbUwqHAkSZKnz+sUjK1zqgBfwH7tet/g==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age18s9erg46z3xtz596dw8gwvqhzdkx5ydarvlm7v0ldr0nldxezcrsk90phq"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4YlphZHJXSGU4U0tiYUdj\nM0NqYUxWam9IanJja2pTVjN2UWtvN1EyS2xzCktHMUE3anRaWVBtMlNKNHVIK1dB\nYjB0NzNqeG9FeGwxTXJRQ1pDTXJzYnMKLS0tIGcxTlg3Wm41RGo2aGJKdDN6L1Vz\nTWhNWGZvbnQ0dEZieEF3VmxpZTh2cjgKm20og1TXbw4I2zwbUg02nbUEsu5eWOmY\nBzhBUFLmAPWAsQO1KS2dM01qDAtKIuxPGTHwHevFJ9LZ7DXTBihk2w==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age12wkcv0r0ww2cjlkk3dsqal39mtu02p5egryvvtg5qhzty23mtf5sdraew5"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBwRWQvejhDU2ZlM0F4Q2pp\ncGRsdTR4SWJPazZMZldQNlBSb2M1WnZRUzNzCjVwb2d5NWhHTERNNkRSbzlzaTBs\nZExXZTFBR3FReHloek5DMUVpZ2pZMUkKLS0tIDVmRDZNRTFGQVJoeTJvSTRCR2Fu\nbS9xdXF5amJ1NGFnL280OGRHZU9HK2sKfmxSs145j+1ugzS0HRNurbWcadoyWfTJ\nWiD6Dj1C3D2KccsJuBrHnXvUGji0je03R/ShNi2Jw01chTjBH1h7Hw==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1qvme4jkhrklkwcnlyuxekw7e5uvtdar383fd76ufsn9ctumjjf9qtafw0r"
+			}
+		],
+		"lastmodified": "2026-12-04T12:44:30Z",
+		"mac": "ENC[AES256_GCM,data:ryuk5krqhJnfgmHwRvLGKjpcLcY0RfO9VkRDMPQWQpI8CHiqKzLH7CIys3bRtEehN/rv0pm2TXeKLLMtLZ8xRxyniW0tmhPSxEaf+4eGDoBf9O08fr32cYhtkEFBYJAcKjwPgQ4MFOKCXiFCUKJRLtw3N8zuP7RoeLPymIykzIw=,iv:Kds0koz8dDtCzXWiWzwyiLYvGvCzayDTciuIHfs6NEE=,tag:y92g30bUe9U2gj/S+P8BzQ==,type:str]",
+		"version": "3.13.3"
+	}
+}
