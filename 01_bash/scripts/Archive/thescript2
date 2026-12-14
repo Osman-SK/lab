@@ -1,95 +1,30 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Colors
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m' # No Color
-
-# Paths
-DATA_DIR="/data"
-SOURCE_DIR="/data/01_Files/"
-DEST_DIR="/data-pro/01_Files/"
-
-confirm() {
-    local prompt="${1:-Continue?}"
-    local reply
-    echo -e "${YELLOW}${prompt}${NC}"
-    read -rp " [y/N]: " reply
-    [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]]
+{
+	"data": "ENC[AES256_GCM,data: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,iv:5CyXuiLHTepouNE9fkIKJHTNJiAq7gNekfJ48Mc1oNk=,tag:6U+xs4UGrr3GP1XE2JjINQ==,type:str]",
+	"sops": {
+		"age": [
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMTXlRNlBRUUpPMXY5Q21V\nTGRvdHFwZ05vZmxYOUpreWUzRmUybk9GR1FZCmlkY3dINUhWTlRHSHRuMUJyVUNv\nUUh1SU4wdDJobUJvR01EYlZiVXlxaVEKLS0tIGxQd0xycURPVUFYbkF2NDdmOXFq\nTjBIdElrdk55UThrRWUyWm1vQngzSkkKoIf3OpgFEIG/5htWlz1oFXXRvp1pVZue\nfb81RN+/WFusGUwjsEBt0CE+XhstZpNlZ52tanXJ0bEt6XBN9NLV4Q==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1m47tw0h4rvjlrqrr8mca4qkftfqf0pwen203a622z69kfjk6wvgqc9emky"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqcmJMZzY2UVp1OTlhZ2U4\nY0NDaytjeWhNR21JYjlEMGlpV2QzdlJDaVNrCnd1S1dtdnlIYkRjWWNQcWZURGlN\nSlh4ckJod0YwaXp4YU5tK1BmSUVaTlkKLS0tIENrRUF4ZGRITXpQanBiOHNoSjBv\nWStXRmxLbHpDbmlhbFFXbzQwOVVEUmcK3791E5v4A61I6/0ODhbPIaQAVNQYM7bB\nReVZ8DcUUxP7hjyxiGQmy+BqOG26HzLpDKkkamzjv3xXvb7Umpxxqg==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1544c94gxc5u65nsf8adf52vdglxf4ug9kwnwa4fuuhvlpy7ljyksfdctcm"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMUjNpTW5rVFFZK25ndTk0\nTFlWVlFrek1laytIM0tiZEh2OVltckoxWFhvCkRUYUN5VHZSUFl4R3pvVmVwZmFq\nUTJKcEtVVmg0Y001MjZhbXNjV3lBU2MKLS0tIFZkYkxvdFIrUUlJdHdkNGswOWc1\nRFdPRjZnUVBkMStlS21FYysxbjFYcXMKaTzbNS9Q6hqCgdf9YT4lDOwEKifsP8K6\nGcfIpq+nfTm++aDnbpTzBJwtZy6QnbmXhBIRP7YtypoDGE7XJnVHCQ==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age18s9erg46z3xtz596dw8gwvqhzdkx5ydarvlm7v0ldr0nldxezcrsk90phq"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsb1hBWGZ5Q2lUU2xVLy9K\nVFRHS296aDY1dngzOEM2cjc2RDBzeWQ0M2d3CktkVEphRWVhbERFSUt6aERwK3NG\nUmIrWStnZHRTQUtLSHFvZGtDQXNXV1UKLS0tIFIxYUhNZFlMUTJ3TFRIVVJUVXoz\nYVQxV3JJSlJaVUx6TFFiSHFWRlZ2VlEKGA7xtB1w3AW5qsg4S6rPxJmTvWQ9S42I\nF6f5H06Cn2Uz2WEDWgwc8rSDzE3S7/8so7R8iFTREZulea7Y0D0vtQ==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age12wkcv0r0ww2cjlkk3dsqal39mtu02p5egryvvtg5qhzty23mtf5sdraew5"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiN3R3bWhTcTdTTElQTno5\nWnZiMEtpVkt6VkprZnBzWVhVU1FIcDM1SlVZClFHbWMyVWdocVVmZnNySUwzcnRQ\nWkxIVTBmbDI1Y3EwYnhvYXduNHRtdTAKLS0tIHdmbU1sUGxTdW1maUduLzVaclZ4\neFVUek9SbVFDRXhocXpmNWY1QWhzUVUK8a0h1Whks22Kj9tJpqOjLDsiD+iE/NSd\n4ujCz1DzMPZTA4jpaSXwQq5oO4TKquFvXUXlg3Xv8c4kDL2SVtY0Ww==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1qvme4jkhrklkwcnlyuxekw7e5uvtdar383fd76ufsn9ctumjjf9qtafw0r"
+			}
+		],
+		"lastmodified": "2026-12-14T12:12:56Z",
+		"mac": "ENC[AES256_GCM,data:ULNT+GVlzNT5hhIrXggQ3AIaFFRvNlUXxeVuzCCgbXPDvZyDO2+5u69LUJuDe+lIa0hVLjbtDFguBqc5vew8TqBoVYJPABSXbZEMXDk3f2qaTx9//Sk/m3qHVmqrl6pM4q5UTh3tJ98O54m5E6K4P2AF35g8022OF5rrsfCpRnw=,iv:H/LnxK+23biTfAOcVL8xRVTwzdA4pFHPvqHVjeDgbYw=,tag:m/ZUWZXSDdqX/jHvWnJXCQ==,type:str]",
+		"version": "3.13.3"
+	}
 }
-
-section() {
-    echo -e "\n${BLUE}=== $1 ===${NC}"
-}
-
-# ---------------------------------------------------------------------------
-section "System Update"
-sudo apt update
-
-echo -e "\n${YELLOW}Upgradable packages:${NC}"
-apt list --upgradable || true
-
-if confirm "Upgrade packages now?"; then
-    sudo apt upgrade -y
-    echo -e "${GREEN}Upgrade finished.${NC}"
-else
-    echo -e "${YELLOW}Skipped upgrade.${NC}"
-fi
-
-# ---------------------------------------------------------------------------
-section "Find .DS_Store files"
-echo "Searching in ${DATA_DIR} ..."
-mapfile -t ds_files < <(find "${DATA_DIR}" -name '.DS_Store' -type f 2>/dev/null || true)
-
-if [[ ${#ds_files[@]} -eq 0 ]]; then
-    echo -e "${GREEN}No .DS_Store files found.${NC}"
-else
-    printf '%s\n' "${ds_files[@]}"
-    echo -e "\nFound ${#ds_files[@]} file(s)."
-    if confirm "Delete these .DS_Store files?"; then
-        find "${DATA_DIR}" -name '.DS_Store' -type f -delete
-        echo -e "${GREEN}Deleted.${NC}"
-    else
-        echo -e "${YELLOW}Skipped deletion.${NC}"
-    fi
-fi
-
-# ---------------------------------------------------------------------------
-section "Find Apple Double files (._* exactly 4096 bytes)"
-echo "Searching in ${DATA_DIR} ..."
-mapfile -t apple_files < <(find "${DATA_DIR}" -name '._*' -type f -size 4096c 2>/dev/null || true)
-
-if [[ ${#apple_files[@]} -eq 0 ]]; then
-    echo -e "${GREEN}No matching Apple Double files found.${NC}"
-else
-    printf '%s\n' "${apple_files[@]}"
-    echo -e "\nFound ${#apple_files[@]} file(s)."
-    if confirm "Delete these Apple Double files?"; then
-        find "${DATA_DIR}" -name '._*' -type f -size 4096c -delete
-        echo -e "${GREEN}Deleted.${NC}"
-    else
-        echo -e "${YELLOW}Skipped deletion.${NC}"
-    fi
-fi
-
-# ---------------------------------------------------------------------------
-section "Rsync dry-run"
-echo -e "Source: ${SOURCE_DIR}"
-echo -e "Dest:   ${DEST_DIR}"
-echo -e "${YELLOW}Running dry-run (no changes will be made)...${NC}\n"
-
-rsync --dry-run -aAXHvPh --delete "${SOURCE_DIR}" "${DEST_DIR}" || true
-
-if confirm "Perform the real rsync now?"; then
-    echo -e "\n${YELLOW}Starting real rsync...${NC}\n"
-    rsync -aAXHvPh --delete "${SOURCE_DIR}" "${DEST_DIR}"
-    echo -e "\n${GREEN}Rsync finished.${NC}"
-else
-    echo -e "${YELLOW}Skipped real rsync.${NC}"
-fi
-
-echo -e "\n${GREEN}All done.${NC}"
-

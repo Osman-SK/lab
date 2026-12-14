@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+files=(
+    dotfiles-setup-script
+    hdd-ops-1-mount-script
+    hdd-ops-2-rsnync-and-others-script
+    CORS-database-script
+)
+
+# Hardcoded age recipients
+PUB1=age1m47tw0h4rvjlrqrr8mca4qkftfqf0pwen203a622z69kfjk6wvgqc9emky
+PUB2=age1544c94gxc5u65nsf8adf52vdglxf4ug9kwnwa4fuuhvlpy7ljyksfdctcm
+PUB3=age18s9erg46z3xtz596dw8gwvqhzdkx5ydarvlm7v0ldr0nldxezcrsk90phq
+PUB4=age12wkcv0r0ww2cjlkk3dsqal39mtu02p5egryvvtg5qhzty23mtf5sdraew5
+PUB5=age1qvme4jkhrklkwcnlyuxekw7e5uvtdar383fd76ufsn9ctumjjf9qtafw0r
+
+AGE_RECIPIENTS="${PUB1},${PUB2},${PUB3},${PUB4},${PUB5}"
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+check_decrypt_key() {
+    if [[ -n "${SOPS_AGE_KEY_FILE:-}" ]]; then
+        [[ -f "$SOPS_AGE_KEY_FILE" ]] || die "SOPS_AGE_KEY_FILE does not exist: $SOPS_AGE_KEY_FILE"
+        echo "Using SOPS_AGE_KEY_FILE=$SOPS_AGE_KEY_FILE" >&2
+    elif [[ -n "${SOPS_AGE_KEY:-}" ]]; then
+        echo "Using SOPS_AGE_KEY (from environment)" >&2
+    elif [[ -n "${SOPS_AGE_KEYFILE:-}" ]]; then
+        [[ -f "$SOPS_AGE_KEYFILE" ]] || die "SOPS_AGE_KEYFILE does not exist: $SOPS_AGE_KEYFILE"
+        export SOPS_AGE_KEY_FILE="$SOPS_AGE_KEYFILE"
+        echo "Using SOPS_AGE_KEYFILE (mapped to SOPS_AGE_KEY_FILE)" >&2
+    else
+        echo "WARNING: No SOPS_AGE_KEY_FILE / SOPS_AGE_KEY set. SOPS will try default paths." >&2
+    fi
+}
+
+echo "Encrypt or decrypt? [e/d]"
+read -r choice
+
+case "${choice,,}" in
+    e|encrypt)
+        echo "Recipients: $AGE_RECIPIENTS" >&2
+        ;;
+    d|decrypt)
+        check_decrypt_key
+        ;;
+    *)
+        die "Invalid choice: $choice (use e or d)"
+        ;;
+esac
+
+for f in "${files[@]}"; do
+    echo "=== processing $f ===" >&2
+
+    if [[ ! -f $f ]]; then
+        echo "MISSING: $f" >&2
+        continue
+    fi
+
+    case "${choice,,}" in
+        e|encrypt)
+            sops -e -a "$AGE_RECIPIENTS" \
+                 --input-type binary --output-type binary -i "$f" \
+                 && echo "OK encrypt $f" || echo "FAIL encrypt $f"
+            ;;
+        d|decrypt)
+            # Binary encrypted files are JSON envelopes starting with '{'
+            if ! head -c 1 "$f" | grep -q '{'; then
+                echo "SKIP (not encrypted binary/JSON): $f" >&2
+                continue
+            fi
+
+            sops -d --input-type binary --output-type binary -i "$f" \
+                && echo "OK decrypt $f" || echo "FAIL decrypt $f"
+            ;;
+    esac
+done
+
+

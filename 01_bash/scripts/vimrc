@@ -59,3 +59,7 @@ if has('clipboard')
 endif
 
 set mouse=a                     " Enable mouse support
+
+packadd osc52
+set clipmethod+=osc52
+let g:osc52_force_avail = 1   " helpful with tmux
