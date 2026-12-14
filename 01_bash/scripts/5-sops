@@ -6,6 +6,9 @@ files=(
     2-hdd-ops-rsync
     3-dotfiles-setup-script
     4-CORS-database-script
+    bashrc
+    vimrc
+    tmux.conf
 )
 
 # Hardcoded age recipients
