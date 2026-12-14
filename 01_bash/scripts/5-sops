@@ -2,10 +2,10 @@
 set -euo pipefail
 
 files=(
-    dotfiles-setup-script
-    hdd-ops-1-mount-script
-    hdd-ops-2-rsnync-and-others-script
-    CORS-database-script
+    1-hdd-ops-mount-script
+    2-hdd-ops-rsync
+    3-dotfiles-setup-script
+    4-CORS-database-script
 )
 
 # Hardcoded age recipients
