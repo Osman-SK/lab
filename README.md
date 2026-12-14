@@ -10,10 +10,9 @@ You will find a collection of experiments and archives with dotfile setups, bash
 
 | Section         | Focus                                                                                  |
 | --------------- | -------------------------------------------------------------------------------------- |
-| `01_dotfiles`   | Shell environment, vim, tmux — iterative configs with versioned archive                |
-| `02_bash`       | Practical Bash scripts: variables, conditionals, loops, functions, parameter expansion |
-| `03_containers` | Docker & Podman examples, multi-service apps, security hardening                       |
-| `04_K8s`        | Kubernetes manifests, deployments, persistent storage, monitoring                      |
+| `01_bash`       | Practical Bash scripts: dotfiles, variables, conditionals, loop, functions, parametr e.|
+| `02_containers` | Docker & Podman examples, multi-service apps, security hardening                       |
+| `03_K8s`        | Kubernetes manifests, deployments, persistent storage, monitoring                      |
 |                 |                                                                                        |
 
 ---

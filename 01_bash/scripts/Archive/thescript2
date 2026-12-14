@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Paths
+DATA_DIR="/data"
+SOURCE_DIR="/data/01_Files/"
+DEST_DIR="/data-pro/01_Files/"
+
+confirm() {
+    local prompt="${1:-Continue?}"
+    local reply
+    echo -e "${YELLOW}${prompt}${NC}"
+    read -rp " [y/N]: " reply
+    [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]]
+}
+
+section() {
+    echo -e "\n${BLUE}=== $1 ===${NC}"
+}
+
+# ---------------------------------------------------------------------------
+section "System Update"
+sudo apt update
+
+echo -e "\n${YELLOW}Upgradable packages:${NC}"
+apt list --upgradable || true
+
+if confirm "Upgrade packages now?"; then
+    sudo apt upgrade -y
+    echo -e "${GREEN}Upgrade finished.${NC}"
+else
+    echo -e "${YELLOW}Skipped upgrade.${NC}"
+fi
+
+# ---------------------------------------------------------------------------
+section "Find .DS_Store files"
+echo "Searching in ${DATA_DIR} ..."
+mapfile -t ds_files < <(find "${DATA_DIR}" -name '.DS_Store' -type f 2>/dev/null || true)
+
+if [[ ${#ds_files[@]} -eq 0 ]]; then
+    echo -e "${GREEN}No .DS_Store files found.${NC}"
+else
+    printf '%s\n' "${ds_files[@]}"
+    echo -e "\nFound ${#ds_files[@]} file(s)."
+    if confirm "Delete these .DS_Store files?"; then
+        find "${DATA_DIR}" -name '.DS_Store' -type f -delete
+        echo -e "${GREEN}Deleted.${NC}"
+    else
+        echo -e "${YELLOW}Skipped deletion.${NC}"
+    fi
+fi
+
+# ---------------------------------------------------------------------------
+section "Find Apple Double files (._* exactly 4096 bytes)"
+echo "Searching in ${DATA_DIR} ..."
+mapfile -t apple_files < <(find "${DATA_DIR}" -name '._*' -type f -size 4096c 2>/dev/null || true)
+
+if [[ ${#apple_files[@]} -eq 0 ]]; then
+    echo -e "${GREEN}No matching Apple Double files found.${NC}"
+else
+    printf '%s\n' "${apple_files[@]}"
+    echo -e "\nFound ${#apple_files[@]} file(s)."
+    if confirm "Delete these Apple Double files?"; then
+        find "${DATA_DIR}" -name '._*' -type f -size 4096c -delete
+        echo -e "${GREEN}Deleted.${NC}"
+    else
+        echo -e "${YELLOW}Skipped deletion.${NC}"
+    fi
+fi
+
+# ---------------------------------------------------------------------------
+section "Rsync dry-run"
+echo -e "Source: ${SOURCE_DIR}"
+echo -e "Dest:   ${DEST_DIR}"
+echo -e "${YELLOW}Running dry-run (no changes will be made)...${NC}\n"
+
+rsync --dry-run -aAXHvPh --delete "${SOURCE_DIR}" "${DEST_DIR}" || true
+
+if confirm "Perform the real rsync now?"; then
+    echo -e "\n${YELLOW}Starting real rsync...${NC}\n"
+    rsync -aAXHvPh --delete "${SOURCE_DIR}" "${DEST_DIR}"
+    echo -e "\n${GREEN}Rsync finished.${NC}"
+else
+    echo -e "${YELLOW}Skipped real rsync.${NC}"
+fi
+
+echo -e "\n${GREEN}All done.${NC}"
+

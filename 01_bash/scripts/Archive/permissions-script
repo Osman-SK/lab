@@ -1,0 +1,42 @@
+# Set 644 for files and 755 for directories (recursively)
+# Skips the target directory itself. Shows only actual changes.
+# Comment describing what the script does
+
+set -euo pipefail
+# -e  exit immediately if a command fails
+# -u  treat unset variables as an error
+# -o pipefail  make a pipeline fail if any command in it fails
+
+TARGET="${1:-.}"
+# If the user passed a directory as the first argument, use it.
+# Otherwise default to the current directory "."
+
+if [[ ! -d "$TARGET" ]]; then
+    # Check that the target is actually a directory
+    echo "Error: '$TARGET' is not a directory" >&2
+    # Print the error message to stderr
+    exit 1
+    # Exit with a non-zero status (failure)
+fi
+
+echo "Setting permissions in: $TARGET (target itself is skipped)"
+echo "  Directories → 755"
+echo "  Files       → 644"
+echo
+# Print a short summary of what is about to happen
+
+echo "=== Directories ==="
+find "$TARGET" -mindepth 1 -type d -exec chmod -c 755 {} +
+# Find all directories inside $TARGET (but not $TARGET itself)
+# and set them to 755. -c shows only those that actually change.
+
+echo
+echo "=== Files ==="
+find "$TARGET" -mindepth 1 -type f -exec chmod -c 644 {} +
+# Find all regular files inside $TARGET (but not $TARGET itself)
+# and set them to 644. -c shows only those that actually change.
+
+echo
+echo "Done."
+# Final message
+
