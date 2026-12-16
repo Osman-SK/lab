@@ -6,6 +6,7 @@ files=(
     2-hdd-ops-rsync
     3-dotfiles-setup-script
     4-CORS-database-script
+    6-client1-mount-ops
     bashrc
     vimrc
     tmux.conf
