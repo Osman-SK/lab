@@ -1,42 +1,30 @@
-# Set 644 for files and 755 for directories (recursively)
-# Skips the target directory itself. Shows only actual changes.
-# Comment describing what the script does
-
-set -euo pipefail
-# -e  exit immediately if a command fails
-# -u  treat unset variables as an error
-# -o pipefail  make a pipeline fail if any command in it fails
-
-TARGET="${1:-.}"
-# If the user passed a directory as the first argument, use it.
-# Otherwise default to the current directory "."
-
-if [[ ! -d "$TARGET" ]]; then
-    # Check that the target is actually a directory
-    echo "Error: '$TARGET' is not a directory" >&2
-    # Print the error message to stderr
-    exit 1
-    # Exit with a non-zero status (failure)
-fi
-
-echo "Setting permissions in: $TARGET (target itself is skipped)"
-echo "  Directories → 755"
-echo "  Files       → 644"
-echo
-# Print a short summary of what is about to happen
-
-echo "=== Directories ==="
-find "$TARGET" -mindepth 1 -type d -exec chmod -c 755 {} +
-# Find all directories inside $TARGET (but not $TARGET itself)
-# and set them to 755. -c shows only those that actually change.
-
-echo
-echo "=== Files ==="
-find "$TARGET" -mindepth 1 -type f -exec chmod -c 644 {} +
-# Find all regular files inside $TARGET (but not $TARGET itself)
-# and set them to 644. -c shows only those that actually change.
-
-echo
-echo "Done."
-# Final message
-
+{
+	"data": "ENC[AES256_GCM,data:urGsx0K4owzBAc+YDVk/rVZJ7xFmne6yGu5zYNc4mfhMjIb91iUXJUmE2NYoXAN86km3b3nUi+nKcuMSzhWbE8DrvpWwUOkP0zjo3sfOO7diROREaEkCkDU0KR9UG/1NxNPbAbURe7+DjU1EF/H97QMpllOs10iEZP4KHtT0JcjMU/QhnaEJLxdNiGUxzXI3Lc9XVR9CQsQ8L/sAQ0uIEzXa5ltzEfcPkaawLtB8BS9tAoDAlhdw7JAPU7d8ZLt6aFPZE55Yac+lvF2O0u8NHfGGsxDOqcdZHaciHc8YiRfipS4FA0xx+DlFO7S3oBls3Ftb8rYhEBs4RsQeQ74N5FA0WKx90sqSyGBji2aizwL3ls5fxBs4M4gHoZ5FpW2VPV15gA7pRZT8T98hKl4AUVW4Jfy7Mmw6lJJga1bZt+KU8VmI8jHuuNDJPe8NUjwQDqEFfrlnwqt8cLuFjXe5DoP/Ij9rwEaKj5di5o/Hf4EY1x7hog67Dm0cz5bhdlYSoxCjy5BP0BmZibMSut+9MdSIgBpmTz47w2dBDnxAKWRk0IH8LUtGmTEC50EfqWzGaae6B/NoJQ0tjUMYSTwqqMnq6DqL21pzqjgZ74SobUeuLj48Ce1/dRZA7Aw2N9skc+kIeTU8vq2Z6Sj24M4nVo0T+kPbJfcja4njiOFjoKqxJa+xlP74tCmxUiS8zxKtGjP/27yX6UZlTOY5M4+S1Olg0bEkkXzlzB+ka5q8NgAkuffxzxbKMBhFcBzcXFCg3dZ+VSQ8UjkY1RrIN9oto3rvF1bX88rTfv/0tI32q/KzKttTxTH10Qs6YgOvj9W3WSNDWuNVv3SUfSf7i9vKtG0LsucsEU9e5q5hyZCPKiLjj+fJlnfRDwH7G0ERV+AjCQ5nDw8pZc8Hu61LouI+PoOqFEVprOlvtcxDerDr4bCln2UPTcksdfBovLuNR4wk6xrZHSCUfroIPCZuFXoykAQ4lu4FY7U7jhs/IJZ4xxZB5V7TlgR9bQqKpjDFPRLHqj2sN4tn+R6qdhnB5e+YfJK4Uet8snKWy5ZvOufp4ovZFBWGKxyf+jSBVGo/mJZ0Emzaaccch937epFzWFK3LrPjL8KlUkPh3a7YTAbTh2AI9oeFGqbma1sAn6c4Yp46/NcOHXUVV3MRAm8n7vYQgnk2XgXS566xVr0v4W0Ded9gxnf3cSv/o3iaha8F5IFYKKM9Y08Eh+DaXgvGfXs6FZpECptMReuHq2mJHdOb6IzDPY1vevk1M8a64xyyFJZWvD7CFwlKPAu9ZfGrOpwSTfsqH87TDQn0pOezSJIiU1XTp4u105yoY4dvywINFDWY67PN9E/al1kmoDDfHJm9tayFML1Ch4IhI7pc0ye7tan2bkH+kKcfdnsuoqyYPeh/CXxW/i80z+9PP/Q1S28d4is+sCfsPiGOdFgWzbXNIg5jeBspWyzR1UshG1BnZnbiBw9awHceAIQ4A07sue71LILP2CuYalnLPsd41mW8fIAwzmn6/Ge7G5Pg4VdlqPMr12n9hlCXyKL1vfKxtvfDSrR9hDCM3UuvX4LcQE1lcILnnAIOW6Y/2ieKthMICgAighmzFcCo8tOzy5LUlaA/SJDh+3nDQhC3X4Y7TT/v837LFmn6so/c2bMTSuyY88PIbou6qYv9A0CeaPyr5QuqmdZK+dU3vre2D5ecA1/nWlIDMpwyY+Fg2Fi/iQ5OOCaL/xRN5fx+7oJ5v0xDeRcYMUgCRh+TGHtXJ8t3V21cWBnQzxGQI6Ilo8oAHw==,iv:TkuXNV98HmdVsfSrjuA4X63o+3mFWuKyM742Nf/Lwro=,tag:vVmhUEcJGx7B1RyBqNhYpg==,type:str]",
+	"sops": {
+		"age": [
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxVzM2enBWS0NIWUZNeFlv\nT0pCa211elJUbk5QbXIwR3dRQm1WRkE0OW5FCnZBaTJGajdrMkNXRzd3djBubGdp\ndWFvbE5oWm9iNnVWR3FsR0w0RC9vZEkKLS0tIHFwc20zWGVjdW85czJzTCtSc25X\neDNwQ1pTc1ZYTTA5aTdldnpMeXJzM0kK09FAV5QXuWtJV+lTQLNUSyMLYw0JJNMU\nazmprHFJzxLTlWWAYSXV/Kr513O49WM0DNaTMXx5F1zi7xcxG5O8DQ==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1m47tw0h4rvjlrqrr8mca4qkftfqf0pwen203a622z69kfjk6wvgqc9emky"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBmZnRRbHJRNk5VWUk2R0Q0\nc1ZBS1VPcG1yWXorWHdhNDE4NXRDVFhtOFhvCnlRWWorQlZCTW5teWJlc3laNnB2\nU3hnK0JUOTZNNkl0djU0aWtMK2luOGMKLS0tIFZWSnpaMUdZbk50NjVCZlZReXo5\nMGEwZWdyZVRZUG9LMU1YTUx6RjQ0RE0KvzSNI874QVqwOHo1oxwpi10/lAv8rmAP\nO4tzmbgpAqpyefUJlD8Suc+t3IqE2MgRMJM/o0b6k04c2+4UJUwRkg==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1544c94gxc5u65nsf8adf52vdglxf4ug9kwnwa4fuuhvlpy7ljyksfdctcm"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBURkpqRDlGdkZVT2VadmRV\na0ZOR0dzQmNrSDkycjZIdjVQS2VWNjhXYVQ0CkI2cXo4Q3FpYlQ2K2FnbmEwb2JT\nc2lTS0NHUDEvc2YwSFQxbU0zVjVyMkUKLS0tIHNGS3BSQWEvcG9BS29LVEFGVW9B\nN2h5eVFnUE55OHIwZHZQZEhuTGdwOTQKJS/rxfEJZGgyKztYBvkoWy/SM2+vxYJU\nGr39/S9DVB89rlUOkFULKYCs5YHCzQ+rQfix8u4u9qvWdqGMUFoFQg==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age18s9erg46z3xtz596dw8gwvqhzdkx5ydarvlm7v0ldr0nldxezcrsk90phq"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBnNUx5RUVwaGhWODNDcW9y\nc1NKNnF2ZHduQzNxNFNWSWV2RE1zV3pRMTJVClRCNVNPblZ0VWxCcXdGTjNyZkc5\nK1ZHZmdlQ28xakxBdVpPQm1BVlhIaG8KLS0tIDJLZEtlNTNML3VydVpkaitrbGdm\nZUt3aFZPQWtndjhZTHdZVmt2ZHg1aHcKlqpk339t6eOYDW6qt9xMRbYhRV00YO3y\nXRuQg49f6MUyDVdrzvuWYG8l0jZkqKGx1O9UHMxCkKyAdG6NJPkUVA==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age12wkcv0r0ww2cjlkk3dsqal39mtu02p5egryvvtg5qhzty23mtf5sdraew5"
+			},
+			{
+				"enc": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtQ01xSUhMRU0rZkpCSHF5\nd1RIdjRVSFkwQUpIdHEwNHViMWEvL3FrcVdRCno1cjYrdFJTRW0vbnJTMTJrc0xp\nT3RtN2M3TS9EdkpzcVNUNHNYM0l5L0kKLS0tIFF0OTcxRTUwbUc2N1Y3MC9Tc0po\neXYwaVBYWUpLcU1RdVcwWUNUY0ZFZ00Kkf3EWc/d92W92gsBP9Q75gwoXnrn0107\nXOrRpE9NYvKZh3nrLm6jarBDmFx8noIdhrSrslEj8dKOQh+MQ1pCvA==\n-----END AGE ENCRYPTED FILE-----\n",
+				"recipient": "age1qvme4jkhrklkwcnlyuxekw7e5uvtdar383fd76ufsn9ctumjjf9qtafw0r"
+			}
+		],
+		"lastmodified": "2026-12-20T12:02:07Z",
+		"mac": "ENC[AES256_GCM,data:Dy/im+7xh5JZgZh7kSyJEPocRHqMZg2+3kVwp1PzCrB1XKTZ5Mt51VIjzwlMhfiMJicKeRoltMn12ThN2vtPe/dqTcvcRmu9KGUInhLTEeDSMQSN9P8kbetEn08MJiawChKVwI8MNx0FbCDBKz3o6EpSdsumBV2259kwEe8OWDA=,iv:ObSaKH+2y1VruD8WII7ccqyWknNtcOnFmdiU3tyNRag=,tag:V8o0T9Qs4IeRADO1D6XUtQ==,type:str]",
+		"version": "3.13.3"
+	}
+}
